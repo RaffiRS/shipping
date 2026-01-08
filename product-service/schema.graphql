@@ -1,0 +1,37 @@
+type Product {
+  id: ID!
+  name: String!
+  sku: String!
+  category: String
+  price: Float!
+  stock: Int!
+  description: String
+}
+
+type Query {
+  products: [Product!]!
+  productById(id: ID!): Product
+}
+
+type Mutation {
+  createProduct(
+    name: String!
+    sku: String!
+    category: String
+    price: Float!
+    stock: Int!
+    description: String
+  ): Product
+
+  updateProduct(
+    id: ID!
+    name: String
+    sku: String
+    category: String
+    price: Float
+    stock: Int
+    description: String
+  ): Product
+
+  deleteProduct(id: ID!): Boolean
+}

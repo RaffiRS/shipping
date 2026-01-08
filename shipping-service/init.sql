@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS shippings (
+  id SERIAL PRIMARY KEY,
+  order_id INT NOT NULL,
+  user_name VARCHAR(150) NOT NULL,
+  user_email VARCHAR(150) NOT NULL,
+  address TEXT NOT NULL,
+  courier VARCHAR(100) NOT NULL,
+  tracking_number VARCHAR(150) NOT NULL,
+  status VARCHAR(50) DEFAULT 'PENDING',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

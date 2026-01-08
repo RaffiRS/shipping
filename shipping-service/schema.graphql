@@ -1,0 +1,22 @@
+type Shipping {
+  id: ID!
+  orderId: ID!
+  userName: String!
+  userEmail: String!
+  address: String!
+  courier: String!
+  trackingNumber: String!
+  status: String!
+  createdAt: String!
+}
+
+type Query {
+  myShippings: [Shipping!]!
+  shippingById(id: ID!): Shipping
+}
+
+type Mutation {
+  createShipping(orderId: ID!, address: String!, courier: String!): Shipping
+  updateShippingStatus(id: ID!, status: String!): Shipping
+  deleteShipping(id: ID!): Boolean
+}
